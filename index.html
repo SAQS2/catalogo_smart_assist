@@ -262,6 +262,220 @@
         }
 
 
+
+        /* Top Navigation Links */
+        .main-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .main-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 6px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .main-nav a:hover {
+            background: var(--surface-hover);
+            color: var(--primary);
+        }
+
+        /* Hero Banner */
+        .hero-box {
+            background: linear-gradient(135deg, #181b20 0%, #122126 100%);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        .hero-copy {
+            flex: 1;
+            min-width: 260px;
+        }
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--primary);
+            background: rgba(0, 188, 212, 0.12);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .hero-copy h2 {
+            margin: 0 0 8px;
+            font-size: 1.55rem;
+            color: #fff;
+            line-height: 1.25;
+        }
+        .hero-copy p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            max-width: 620px;
+        }
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .hero-cta-group a {
+            text-decoration: none;
+        }
+
+        /* Info Sections (Servicio Técnico, Cómo Comprar, FAQ, Contacto) */
+        .page-section {
+            margin-top: 44px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+            scroll-margin-top: 20px;
+        }
+        .page-section-header {
+            margin-bottom: 18px;
+        }
+        .page-section-header h2 {
+            margin: 0 0 6px;
+            font-size: 1.35rem;
+            color: var(--primary);
+        }
+        .page-section-header p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 16px;
+        }
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .info-card h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+            color: #fff;
+        }
+        .info-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+        .info-list {
+            margin: 8px 0 0;
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+        .info-list li {
+            margin-bottom: 4px;
+        }
+
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(0, 188, 212, 0.16);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        /* FAQ Accordion */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .faq-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .faq-item summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.96rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item summary::after {
+            content: "+";
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        .faq-item[open] summary::after {
+            content: "−";
+        }
+        .faq-item p {
+            margin: 10px 0 0;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Contact CTA Card */
+        .contact-banner {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .contact-banner h3 {
+            margin: 0 0 6px;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+        .contact-banner p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .contact-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
         /* Trust & Coverage Strip */
         .trust-strip {
             display: grid;
@@ -829,11 +1043,31 @@
                 <p>Accesorios Tecnológicos y Servicio Técnico</p>
             </div>
         </div>
+        <nav class="main-nav no-print" aria-label="Navegación principal">
+            <a href="#catalogo">Catálogo</a>
+            <a href="#como-comprar">Cómo comprar</a>
+            <a href="#servicios">Servicio Técnico</a>
+            <a href="#faq">Preguntas</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
         <div class="header-actions no-print">
             <button class="btn-secondary" onclick="toggleCart(true)">🛒 Carrito (<span id="header-cart-count">0</span>)</button>
             <button class="btn-secondary" onclick="window.print()">📄 PDF</button>
-            </div>
+        </div>
     </header>
+
+    <!-- PORTADA / HERO -->
+    <section class="hero-box no-print" id="catalogo">
+        <div class="hero-copy">
+            <span class="hero-eyebrow">Tienda Online &amp; Soporte Especializado</span>
+            <h2>Accesorios tecnológicos probados y servicio técnico de confianza</h2>
+            <p>Explora el catálogo actualizado, arma tu pedido en el carrito y coordina tu entrega o cotización técnica directamente por WhatsApp.</p>
+        </div>
+        <div class="hero-cta-group">
+            <a href="#catalog-container"><button type="button">🛍️ Ver Productos</button></a>
+            <a href="#servicios"><button type="button" class="btn-secondary">🔧 Cotizar Reparación</button></a>
+        </div>
+    </section>
 
     <!-- BARRA DE BÚSQUEDA Y FILTRO POR CATEGORÍA -->
     <div class="filter-bar no-print">
@@ -874,11 +1108,128 @@
     <!-- CONTENEDOR DE CATÁLOGO POR CATEGORÍAS -->
     <main id="catalog-container"></main>
 
+    <!-- SECCIÓN: CÓMO COMPRAR Y GARANTÍA -->
+    <section class="page-section no-print" id="como-comprar">
+        <div class="page-section-header">
+            <h2>Cómo comprar en Smart Assist</h2>
+            <p>Proceso directo, transparente y sin formularios largos.</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <div>
+                    <div class="step-badge">1</div>
+                    <h3>Elige tus productos</h3>
+                    <p>Filtra por categoría o busca por nombre y agrega los artículos que necesites al carrito.</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div>
+                    <div class="step-badge">2</div>
+                    <h3>Envía tu pedido por WhatsApp</h3>
+                    <p>Al abrir el carrito verás el resumen con cantidades y total estimado listo para enviar en un clic.</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div>
+                    <div class="step-badge">3</div>
+                    <h3>Coordinación y respaldo</h3>
+                    <p>Confirmamos disponibilidad, método de pago y entrega, además de cobertura de garantía según el tipo de accesorio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: SERVICIO TÉCNICO -->
+    <section class="page-section no-print" id="servicios">
+        <div class="page-section-header">
+            <h2>Servicio Técnico Especializado</h2>
+            <p>Diagnóstico preciso y reparación electrónica a nivel de componente para tus equipos.</p>
+        </div>
+        <div class="info-grid">
+            <div class="info-card">
+                <div>
+                    <h3>📱 Celulares y Tablets</h3>
+                    <p>Diagnóstico de fallas de carga, cambio de pantallas, baterías, puertos y recuperación de equipos apagados.</p>
+                    <ul class="info-list">
+                        <li>Micro-soldadura y reballing</li>
+                        <li>Protección de pantalla con hidrogel</li>
+                        <li>Revisión de consumo y cortos en placa</li>
+                    </ul>
+                </div>
+                <button type="button" class="btn-secondary" onclick="quoteServiceWhatsApp('Celular / Tablet')">Cotizar reparación móvil</button>
+            </div>
+            <div class="info-card">
+                <div>
+                    <h3>💻 Laptops y PC</h3>
+                    <p>Mantenimiento preventivo y correctivo para mantener rendimiento y temperaturas estables.</p>
+                    <ul class="info-list">
+                        <li>Limpieza interna y cambio de pasta térmica</li>
+                        <li>Optimización, instalación de sistema y upgrades</li>
+                        <li>Diagnóstico de placa y conectores</li>
+                    </ul>
+                </div>
+                <button type="button" class="btn-secondary" onclick="quoteServiceWhatsApp('Laptop / PC')">Cotizar mantenimiento PC</button>
+            </div>
+            <div class="info-card">
+                <div>
+                    <h3>🖨️ Impresoras y Periféricos</h3>
+                    <p>Atención técnica para equipos de hogar y oficina con revisión integral.</p>
+                    <ul class="info-list">
+                        <li>Mantenimiento de impresoras de tinta y láser</li>
+                        <li>Limpieza de cabezales y sistema de arrastre</li>
+                        <li>Asesoría en repuestos y consumibles</li>
+                    </ul>
+                </div>
+                <button type="button" class="btn-secondary" onclick="quoteServiceWhatsApp('Impresora / Periférico')">Consultar servicio</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: PREGUNTAS FRECUENTES -->
+    <section class="page-section no-print" id="faq">
+        <div class="page-section-header">
+            <h2>Preguntas Frecuentes</h2>
+            <p>Respuestas rápidas antes de confirmar tu compra o reparación.</p>
+        </div>
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>¿Los precios y productos del catálogo están actualizados?</summary>
+                <p>Sí. El catálogo se actualiza periódicamente. Si un artículo figura como <strong>Agotado</strong>, puedes escribirnos por WhatsApp para consultar fecha de reposición o alternativas compatibles.</p>
+            </details>
+            <details class="faq-item">
+                <summary>¿Qué diferencia hay entre accesorios certificados/originales y genéricos?</summary>
+                <p>Los accesorios marcados como originales o certificados ofrecen mayor estabilidad de voltaje, durabilidad y respaldo de garantía. Si tienes duda sobre cuál conviene para tu teléfono o laptop, te asesoramos antes de cerrar el pedido.</p>
+            </details>
+            <details class="faq-item">
+                <summary>¿Puedo pedir un producto o repuesto que no aparece en la lista?</summary>
+                <p>Sí. Contáctanos por WhatsApp indicando el modelo exacto de tu equipo o el accesorio que buscas y te confirmamos disponibilidad y cotización.</p>
+            </details>
+            <details class="faq-item">
+                <summary>¿Cómo solicito una cotización de servicio técnico?</summary>
+                <p>Usa cualquiera de los botones de <strong>Cotizar</strong> en la sección de Servicio Técnico o escríbenos indicando la marca, el modelo y la falla que presenta el equipo.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: CONTACTO -->
+    <section class="page-section no-print" id="contacto">
+        <div class="contact-banner">
+            <div>
+                <h3>¿Listo para hacer tu pedido o consulta?</h3>
+                <p>Atención directa por WhatsApp para compras, asesoría de compatibilidad y soporte técnico.</p>
+            </div>
+            <div class="contact-actions">
+                <a href="https://wa.me/593992402873" target="_blank" class="wa-btn">
+                    📲 WhatsApp (+593 99 240 2873)
+                </a>
+                <button type="button" class="btn-secondary" onclick="copyCatalogLink()">🔗 Copiar enlace de la web</button>
+            </div>
+        </div>
+    </section>
+
     <footer>
-        <p style="margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem;">¿Tienes dudas o buscas un modelo específico? Escríbenos directo:</p>
-        <a href="https://wa.me/593992402873" target="_blank" class="wa-btn">
-            📲 Contactar por WhatsApp (+593 99 240 2873)
-        </a>
+        <p style="margin: 0 0 8px; color: var(--text-muted); font-size: 0.88rem;">© 2026 <strong>Smart Assist</strong> · Accesorios Tecnológicos y Servicio Técnico</p>
+        <p class="no-print" style="margin: 0; color: var(--text-muted); font-size: 0.82rem;">Catálogo digital actualizado · Pedidos directos por WhatsApp</p>
     </footer>
 </div>
 
@@ -1128,6 +1479,24 @@
 
         const text = encodeURIComponent(lines.join("\n"));
         window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    }
+
+    function quoteServiceWhatsApp(deviceType) {
+        const msg = `Hola *Smart Assist*, quisiera cotizar un servicio técnico para: *${deviceType}*.\n\nMarca / Modelo:\nFalla que presenta:`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function copyCatalogLink() {
+        const url = window.location.href.split('#')[0];
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => {
+                showToast("🔗 Enlace copiado al portapapeles");
+            }).catch(() => {
+                prompt("Copia este enlace:", url);
+            });
+        } else {
+            prompt("Copia este enlace:", url);
+        }
     }
 
     function getOrderedProductsForCategory(catName, catProducts) {
