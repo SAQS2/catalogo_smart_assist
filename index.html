@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Assist | Gestor y Catálogo de Productos</title>
+    <title>Smart Assist | Catálogo y Accesorios Tecnológicos</title>
+    <meta name="description" content="Catálogo digital de Smart Assist: accesorios tecnológicos, cargadores, audio, gaming y servicio técnico con pedidos directos por WhatsApp.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Smart Assist | Catálogo y Accesorios Tecnológicos">
+    <meta property="og:description" content="Explora el catálogo de Smart Assist, arma tu carrito y envía tu pedido por WhatsApp.">
+    <meta name="theme-color" content="#00bcd4">
+
     <style>
         :root {
             --bg: #0f1115;
@@ -253,6 +259,70 @@
         .cat-order-controls button:hover:not(:disabled) {
             background: var(--primary);
             color: #000;
+        }
+
+
+        /* Trust & Coverage Strip */
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .trust-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.86rem;
+        }
+        .trust-item strong {
+            display: block;
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        .trust-item span {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Quick Category Pills */
+        .cat-pills {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 22px;
+            scrollbar-width: thin;
+        }
+        .cat-pill {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+        .cat-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--surface-hover);
+        }
+        .cat-pill.active {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+        }
+        .category-section {
+            scroll-margin-top: 20px;
         }
 
         /* Filter & Search Bar */
@@ -773,6 +843,34 @@
         </select>
     </div>
 
+    <!-- FRANJA DE CONFIANZA Y COBERTURA -->
+    <section class="trust-strip no-print" aria-label="Información de servicio">
+        <div class="trust-item">
+            <div>🚚</div>
+            <div>
+                <strong>Entregas y envíos</strong>
+                <span>Coordinación directa al confirmar pedido</span>
+            </div>
+        </div>
+        <div class="trust-item">
+            <div>🛠️</div>
+            <div>
+                <strong>Respaldo Smart Assist</strong>
+                <span>Accesorios probados y soporte técnico</span>
+            </div>
+        </div>
+        <div class="trust-item">
+            <div>💬</div>
+            <div>
+                <strong>Pedido sin registro</strong>
+                <span>Arma tu carrito y confirma por WhatsApp</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PÍLDORAS RÁPIDAS DE CATEGORÍAS -->
+    <nav class="cat-pills no-print" id="cat-pills" aria-label="Acceso rápido por categoría"></nav>
+
     <!-- CONTENEDOR DE CATÁLOGO POR CATEGORÍAS -->
     <main id="catalog-container"></main>
 
@@ -809,7 +907,7 @@
     <div class="cart-footer">
         <div class="cart-note-group">
             <label for="order-customer">Tu nombre o sector de entrega (opcional):</label>
-            <input type="text" id="order-customer" placeholder="Ej. Carlos - Norte de Quito">
+            <input type="text" id="order-customer" placeholder="Ej. Carlos - Dirección o referencia">
         </div>
         <div class="cart-summary-row">
             <span>Total estimado:</span>
@@ -1048,6 +1146,43 @@
         return ordered;
     }
 
+    function renderCategoryPills(activeCats, selectedCat) {
+        const pillsEl = document.getElementById('cat-pills');
+        if (!pillsEl) return;
+
+        const countMap = {};
+        allProductsCache.forEach(p => {
+            countMap[p.cat] = (countMap[p.cat] || 0) + 1;
+        });
+
+        const allActive = selectedCat === 'ALL';
+        let html = `<button type="button" class="cat-pill ${allActive ? 'active' : ''}" onclick="selectCategoryPill('ALL')">Todas (${allProductsCache.length})</button>`;
+        html += activeCats.map(c => {
+            const safeAttr = c.replace(/"/g, '&quot;');
+            const isAct = selectedCat === c ? 'active' : '';
+            return `<button type="button" class="cat-pill ${isAct}" data-cat="${safeAttr}" onclick="jumpToCategory(this.getAttribute('data-cat'))">${c} (${countMap[c] || 0})</button>`;
+        }).join('');
+        pillsEl.innerHTML = html;
+    }
+
+    function selectCategoryPill(catName) {
+        document.getElementById('filter-cat').value = catName;
+        renderCatalog();
+    }
+
+    function jumpToCategory(catName) {
+        const selectFilter = document.getElementById('filter-cat');
+        if (selectFilter.value !== 'ALL') {
+            selectFilter.value = 'ALL';
+            renderCatalog();
+        }
+        const slug = 'sec-' + encodeURIComponent(catName);
+        const target = document.getElementById(slug);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
     function initCategoryFilter() {
         const selectFilter = document.getElementById('filter-cat');
         const currentFilterVal = selectFilter.value;
@@ -1062,6 +1197,7 @@
         if ([...selectFilter.options].some(o => o.value === currentFilterVal)) {
             selectFilter.value = currentFilterVal;
         }
+        renderCategoryPills(activeCats, selectFilter.value);
     }
 
     function renderCatalog() {
@@ -1120,6 +1256,7 @@
 
             const section = document.createElement('section');
             section.className = 'category-section';
+            section.id = 'sec-' + encodeURIComponent(catName);
 
             section.innerHTML = `
                 <div class="category-header">
@@ -1179,6 +1316,10 @@
 
             container.appendChild(section);
         });
+
+        const activeSet = new Set(allProductsCache.map(p => p.cat));
+        const activeCats = categoryOrder.filter(c => activeSet.has(c));
+        renderCategoryPills(activeCats, selectedCatFilter);
     }
 
     async function loadCatalogJson() {
