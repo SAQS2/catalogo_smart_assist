@@ -176,6 +176,38 @@ html{color-scheme:light}
 .product-price{margin:0}
 footer{margin-top:16px;padding-bottom:0}
 }
+    
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px 420px at 15% -5%,rgba(34,211,238,.17),transparent 70%),radial-gradient(600px 500px at 100% 40%,rgba(34,211,238,.09),transparent 70%),linear-gradient(rgba(148,200,220,.04) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(148,200,220,.04) 1px,transparent 1px) 0 0/44px 44px}
+:root{--bg:#090d12;--surface:#111820;--raised:#1a232d;--primary:#22d3ee;--border:#23303c}
+.hero-box{position:relative;isolation:isolate;align-items:center;margin-bottom:12px;padding:20px 22px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(115deg,#111c25,#0c1218)}
+.hero-box::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid rgba(34,211,238,.6);box-shadow:0 0 30px rgba(34,211,238,.22),inset 0 0 30px rgba(34,211,238,.08);pointer-events:none;animation:glow 5s ease-in-out infinite}
+.hero-copy h2{max-width:none;margin-bottom:8px;font-size:clamp(1.45rem,3vw,2rem)}
+.trust{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:.78rem;font-weight:600}
+.hero-copy>*,.hero-cta-group{animation:rise .5s both}
+.trust{animation-delay:.1s!important}.hero-cta-group{animation-delay:.2s!important}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes glow{0%,100%{opacity:.3}50%{opacity:1}}
+.featured-cats{margin-bottom:12px}
+.featured-cat-card{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;border-top-width:1px}
+.featured-cat-card span{padding:2px 8px;border-radius:99px;background:var(--raised);white-space:nowrap}
+.cat-pills-wrap{position:relative;overflow:hidden;margin-bottom:18px;padding-bottom:5px}
+.pill-bar{position:absolute;left:0;bottom:0;width:100px;height:3px;background:var(--primary);box-shadow:0 0 10px var(--primary);transform-origin:left;opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.product-card,.featured-cat-card,.info-card{position:relative;transition:transform .25s}
+.product-card::after,.featured-cat-card::after,.info-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--primary);box-shadow:0 10px 30px rgba(34,211,238,.2);opacity:0;pointer-events:none;transition:opacity .25s}
+.card-img-wrap img{transition:transform .35s}
+@media (hover:hover){.product-card:hover,.featured-cat-card:hover,.info-card:hover{transform:translateY(-4px)}.product-card:hover::after,.featured-cat-card:hover::after,.info-card:hover::after{opacity:1}.product-card:hover img{transform:scale(1.07)}}
+.badge{border:0;background:var(--primary);color:#041014;font-weight:800}.badge-oferta{background:var(--warning)}.badge-agotado{background:var(--danger)}
+.pre{opacity:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps .info-card{justify-content:flex-start;align-items:center;flex-direction:row;gap:10px;padding:12px}
+.steps h3,.steps .step-badge{margin:0}
+.info-list{display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.info-list li{padding:3px 10px;border-radius:99px;background:var(--raised);font-size:.76rem}
+.page-section{margin-top:32px;padding-top:20px}
+.toast{transform:translateY(20px);transition:opacity .25s,transform .25s}.toast.show{transform:none}
+@media screen and (max-width:768px){.hero-box{padding:14px}.featured-cat-card{padding:10px}.featured-cat-card span{display:none}.featured-cat-card strong{font-size:.82rem}.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{:root{--bg:#fff;--surface:#fff;--raised:#eee;--border:#ccc}body::before{display:none}.pre{opacity:1!important}.product-card::after{display:none}}
     </style>
 </head>
 <body>
@@ -192,7 +224,7 @@ footer{margin-top:16px;padding-bottom:0}
             </svg>
             <div>
                 <h1>Smart Assist</h1>
-                <p>Accesorios Tecnológicos y Servicio Técnico</p>
+                <p>Tienda y servicio técnico</p>
             </div>
         </div>
         <nav class="main-nav no-print" aria-label="Navegación principal">
@@ -211,12 +243,12 @@ footer{margin-top:16px;padding-bottom:0}
     <!-- PORTADA / HERO -->
     <section class="hero-box no-print" id="catalogo">
         <div class="hero-copy">
-            <h2>Accesorios tecnológicos probados y servicio técnico en un solo lugar</h2>
-            <p>Explora el catálogo actualizado, arma tu pedido con carrito persistente y coordina compra o reparación por WhatsApp.</p>
+            <h2>Tecnología y reparación, en un solo lugar</h2>
+            <div class="trust"><span>🚚 Envíos</span><span>🛠️ Soporte técnico</span><span>💬 Sin registro</span></div>
         </div>
         <div class="hero-cta-group">
-            <a href="#catalog-container"><button type="button">Explorar Catálogo</button></a>
-            <a href="#servicios"><button type="button" class="btn-secondary">Cotizar Reparación</button></a>
+            <a href="#catalog-container"><button type="button">Ver catálogo</button></a>
+            <a href="#servicios"><button type="button" class="btn-secondary">Cotizar reparación</button></a>
         </div>
     </section>
 
@@ -225,19 +257,19 @@ footer{margin-top:16px;padding-bottom:0}
         <div class="featured-cats-grid">
             <button type="button" class="featured-cat-card" onclick="jumpToCategory('Carga y energía')">
                 <strong>Carga y Energía</strong>
-                <span>Adaptadores, cables, bases y power banks</span>
+                <span>Cables y bases</span>
             </button>
             <button type="button" class="featured-cat-card" onclick="jumpToCategory('Audio y gaming')">
                 <strong>Audio y Gaming</strong>
-                <span>Audífonos, parlantes y accesorios</span>
+                <span>Sonido y juego</span>
             </button>
             <a href="#servicios" class="featured-cat-card">
                     <strong>Laboratorio Técnico</strong>
-                    <span>Diagnóstico, placa y mantenimiento</span>
+                    <span>Reparación</span>
                 </a>
             <a href="#contacto" class="featured-cat-card">
                     <strong>Atención Directa</strong>
-                    <span>Pedidos y asesoría por WhatsApp</span>
+                    <span>WhatsApp</span>
                 </a>
         </div>
     </section>
@@ -250,27 +282,7 @@ footer{margin-top:16px;padding-bottom:0}
         </select>
     </div>
 
-    <!-- FRANJA DE CONFIANZA Y COBERTURA -->
-    <section class="trust-strip no-print" aria-label="Información de servicio">
-        <div class="trust-item">
-            <div>
-                <strong>Entregas y envíos</strong>
-                <span>Coordinación directa al confirmar pedido</span>
-            </div>
-        </div>
-        <div class="trust-item">
-            <div>
-                <strong>Respaldo Smart Assist</strong>
-                <span>Accesorios probados y soporte técnico</span>
-            </div>
-        </div>
-        <div class="trust-item">
-            <div>
-                <strong>Pedido sin registro</strong>
-                <span>Arma tu carrito y confirma por WhatsApp</span>
-            </div>
-        </div>
-    </section>
+    
 
     <!-- PÍLDORAS RÁPIDAS DE CATEGORÍAS -->
     <div class="cat-pills-wrap no-print"><nav class="cat-pills" id="cat-pills" aria-label="Acceso rápido por categoría"></nav></div>
@@ -279,114 +291,19 @@ footer{margin-top:16px;padding-bottom:0}
     <main id="catalog-container"></main>
 
     <!-- SECCIÓN: CÓMO COMPRAR Y GARANTÍA -->
-    <section class="page-section no-print" id="como-comprar">
-        <div class="page-section-header">
-            <h2>Cómo comprar en Smart Assist</h2>
-            <p>Proceso directo, transparente y sin formularios largos.</p>
-        </div>
-        <div class="info-grid">
-            <div class="info-card">
-                <div>
-                    <div class="step-badge">1</div>
-                    <h3>Elige tus productos</h3>
-                    <p>Filtra por categoría o busca por nombre y agrega los artículos que necesites al carrito.</p>
-                </div>
-            </div>
-            <div class="info-card">
-                <div>
-                    <div class="step-badge">2</div>
-                    <h3>Envía tu pedido por WhatsApp</h3>
-                    <p>Al abrir el carrito verás el resumen con cantidades y total estimado listo para enviar en un clic.</p>
-                </div>
-            </div>
-            <div class="info-card">
-                <div>
-                    <div class="step-badge">3</div>
-                    <h3>Coordinación y respaldo</h3>
-                    <p>Confirmamos disponibilidad, método de pago y entrega, además de cobertura de garantía según el tipo de accesorio.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="page-section no-print" id="como-comprar"><div class="page-section-header"><h2>Cómo comprar</h2></div><div class="steps"><div class="info-card"><b class="step-badge">1</b><h3>Elige productos</h3></div><div class="info-card"><b class="step-badge">2</b><h3>Envía por WhatsApp</h3></div><div class="info-card"><b class="step-badge">3</b><h3>Coordina entrega</h3></div></div></section>
 
     <!-- SECCIÓN: SERVICIO TÉCNICO -->
-    <section class="page-section no-print" id="servicios">
-        <div class="page-section-header">
-            <h2>Servicio Técnico Especializado</h2>
-            <p>Diagnóstico preciso y reparación electrónica a nivel de componente para tus equipos.</p>
-        </div>
-        <div class="info-grid">
-            <div class="info-card">
-                <div>
-                    <h3>Celulares y Tablets</h3>
-                    <p>Diagnóstico de fallas de carga, cambio de pantallas, baterías, puertos y recuperación de equipos apagados.</p>
-                    <ul class="info-list">
-                        <li>Micro-soldadura y reballing</li>
-                        <li>Protección de pantalla con hidrogel</li>
-                        <li>Revisión de consumo y cortos en placa</li>
-                    </ul>
-                </div>
-                <button type="button" class="btn-secondary" onclick="quoteServiceWhatsApp('Celular / Tablet')">Cotizar reparación móvil</button>
-            </div>
-            <div class="info-card">
-                <div>
-                    <h3>Laptops y PC</h3>
-                    <p>Mantenimiento preventivo y correctivo para mantener rendimiento y temperaturas estables.</p>
-                    <ul class="info-list">
-                        <li>Limpieza interna y cambio de pasta térmica</li>
-                        <li>Optimización, instalación de sistema y upgrades</li>
-                        <li>Diagnóstico de placa y conectores</li>
-                    </ul>
-                </div>
-                <button type="button" class="btn-secondary" onclick="quoteServiceWhatsApp('Laptop / PC')">Cotizar mantenimiento PC</button>
-            </div>
-            <div class="info-card">
-                <div>
-                    <h3>Impresoras y Periféricos</h3>
-                    <p>Atención técnica para equipos de hogar y oficina con revisión integral.</p>
-                    <ul class="info-list">
-                        <li>Mantenimiento de impresoras de tinta y láser</li>
-                        <li>Limpieza de cabezales y sistema de arrastre</li>
-                        <li>Asesoría en repuestos y consumibles</li>
-                    </ul>
-                </div>
-                <button type="button" class="btn-secondary" onclick="quoteServiceWhatsApp('Impresora / Periférico')">Consultar servicio</button>
-            </div>
-        </div>
-    </section>
+    <section class="page-section no-print" id="servicios"><div class="page-section-header"><h2>Servicio técnico</h2></div><div class="info-grid"><div class="info-card"><div><h3>📱 Celulares y tablets</h3><ul class="info-list"><li>Pantallas</li><li>Baterías</li><li>Micro-soldadura</li><li>Hidrogel</li></ul></div><button type="button" class="btn-secondary" onclick="quoteServiceWhatsApp('Celular / Tablet')">Cotizar móvil</button></div><div class="info-card"><div><h3>💻 Laptops y PC</h3><ul class="info-list"><li>Limpieza</li><li>Pasta térmica</li><li>Upgrades</li><li>Placa</li></ul></div><button type="button" class="btn-secondary" onclick="quoteServiceWhatsApp('Laptop / PC')">Cotizar PC</button></div><div class="info-card"><div><h3>🖨️ Impresoras</h3><ul class="info-list"><li>Tinta y láser</li><li>Cabezales</li><li>Repuestos</li></ul></div><button type="button" class="btn-secondary" onclick="quoteServiceWhatsApp('Impresora / Periférico')">Cotizar impresora</button></div></div></section>
 
     <!-- SECCIÓN: PREGUNTAS FRECUENTES -->
-    <section class="page-section no-print" id="faq">
-        <div class="page-section-header">
-            <h2>Preguntas Frecuentes</h2>
-            <p>Respuestas rápidas antes de confirmar tu compra o reparación.</p>
-        </div>
-        <div class="faq-list">
-            <details class="faq-item">
-                <summary>¿Los precios y productos del catálogo están actualizados?</summary>
-                <p>Sí. El catálogo se actualiza periódicamente. Si un artículo figura como <strong>Agotado</strong>, puedes escribirnos por WhatsApp para consultar fecha de reposición o alternativas compatibles.</p>
-            </details>
-            <details class="faq-item">
-                <summary>¿Qué diferencia hay entre accesorios certificados/originales y genéricos?</summary>
-                <p>Los accesorios marcados como originales o certificados ofrecen mayor estabilidad de voltaje, durabilidad y respaldo de garantía. Si tienes duda sobre cuál conviene para tu teléfono o laptop, te asesoramos antes de cerrar el pedido.</p>
-            </details>
-            <details class="faq-item">
-                <summary>¿Puedo pedir un producto o repuesto que no aparece en la lista?</summary>
-                <p>Sí. Contáctanos por WhatsApp indicando el modelo exacto de tu equipo o el accesorio que buscas y te confirmamos disponibilidad y cotización.</p>
-            </details>
-            <details class="faq-item">
-                <summary>¿Cómo solicito una cotización de servicio técnico?</summary>
-                <p>Usa cualquiera de los botones de <strong>Cotizar</strong> en la sección de Servicio Técnico o escríbenos indicando la marca, el modelo y la falla que presenta el equipo.</p>
-            </details>
-        </div>
-    </section>
+    <section class="page-section no-print" id="faq"><div class="page-section-header"><h2>Preguntas</h2></div><div class="faq-list"><details class="faq-item"><summary>¿Producto agotado?</summary><p>Escríbenos para consultar reposición o alternativas.</p></details><details class="faq-item"><summary>¿Original o genérico?</summary><p>Los certificados dan más estabilidad y garantía.</p></details><details class="faq-item"><summary>¿No está en la lista?</summary><p>Envíanos el modelo exacto y lo cotizamos.</p></details><details class="faq-item"><summary>¿Cómo cotizo una reparación?</summary><p>Usa Cotizar e indica marca, modelo y falla.</p></details></div></section>
 
     <!-- SECCIÓN: CONTACTO -->
     <section class="page-section no-print" id="contacto">
         <div class="contact-banner">
             <div>
-                <h3>¿Listo para hacer tu pedido o consulta?</h3>
-                <p>Atención directa por WhatsApp para compras, asesoría de compatibilidad y soporte técnico.</p>
+                <h3>¿Hablamos?</h3>
             </div>
             <div class="contact-actions">
                 <a href="https://wa.me/593992402873" target="_blank" class="wa-btn">
@@ -399,7 +316,7 @@ footer{margin-top:16px;padding-bottom:0}
 
     <footer>
         <p style="margin: 0 0 8px; color: var(--text-muted); font-size: 0.88rem;">© 2026 <strong>Smart Assist</strong>. Accesorios Tecnológicos y Servicio Técnico</p>
-        <p class="no-print" style="margin: 0; color: var(--text-muted); font-size: 0.82rem;">Catálogo digital actualizado. Pedidos directos por WhatsApp</p>
+        
     </footer>
 </div>
 
@@ -959,6 +876,52 @@ footer{margin-top:16px;padding-bottom:0}
     }
 
     loadCatalogJson();
+</script>
+<script>
+(() => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = id => document.getElementById(id);
+    const seen = new Set();
+    const key = el => el.querySelector('h3,strong')?.textContent || el.textContent;
+    if (!calm && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => entries.filter(e => e.isIntersecting).forEach((e, i) => {
+            const el = e.target;
+            io.unobserve(el);
+            seen.add(key(el));
+            el.classList.remove('pre');
+            el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+                { duration: 420, delay: Math.min(i, 8) * 55, easing: 'ease-out', fill: 'backwards' });
+        }), { rootMargin: '0px 0px -20px' });
+        const watch = root => root.querySelectorAll('.product-card,.featured-cat-card,.info-card').forEach(el => {
+            if (seen.has(key(el))) return;
+            el.classList.add('pre');
+            io.observe(el);
+        });
+        watch(document);
+        new MutationObserver(() => watch($('catalog-container'))).observe($('catalog-container'), { childList: true });
+    }
+    let count = null;
+    new MutationObserver(() => {
+        const n = Number($('header-cart-count').textContent);
+        if (!calm && count !== null && n > count) {
+            [$('cart-fab'), $('header-cart-count').closest('button')].forEach(el =>
+                el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], 350));
+        }
+        count = n;
+    }).observe($('header-cart-count'), { childList: true });
+    const nav = $('cat-pills');
+    const bar = document.createElement('i');
+    bar.className = 'pill-bar';
+    nav.after(bar);
+    const move = () => {
+        const a = nav.querySelector('.active');
+        bar.style.opacity = a ? 1 : 0;
+        if (a) bar.style.transform = `translateX(${a.offsetLeft - nav.offsetLeft - nav.scrollLeft}px) scaleX(${a.offsetWidth / 100})`;
+    };
+    new MutationObserver(move).observe(nav, { childList: true });
+    nav.addEventListener('scroll', move, { passive: true });
+    addEventListener('resize', move);
+})();
 </script>
 </body>
 </html>
